@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASSIMOU TOE DIGITAL SERVICE | Licences & Formations en ligne</title>
+    <meta name="description" content="Vente de licences numériques et packs de formation en ligne. Solutions digitales professionnelles pour particuliers et entreprises.">
+    <style>
+        /* ========== CSS3 - Variables & Reset ========== */
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #e94560;
+            --accent-hover: #c73e54;
+            --gold: #f5a623;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --dark-gray: #343a40;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.15);
+            --radius: 16px;
+            --radius-sm: 8px;
+            --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            --font-main: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            --font-heading: 'Georgia', 'Times New Roman', serif;
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--white);
+            color: var(--dark-gray);
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        ul {
+            list-style: none;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        section {
+            padding: 80px 0;
+        }
+        .section-badge {
+            display: inline-block;
+            background: rgba(233, 69, 96, 0.1);
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 6px 16px;
+            border-radius: 50px;
+            margin-bottom: 16px;
+        }
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--gray);
+            max-width: 650px;
+            margin-bottom: 48px;
+        }
+        .text-center {
+            text-align: center;
+        }
+        .text-center .section-subtitle {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ========== Boutons ========== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary {
+            background: var(--accent);
+            color: var(--white);
+            box-shadow: 0 8px 25px rgba(233, 69, 96, 0.35);
+        }
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            box-shadow: 0 12px 35px rgba(233, 69, 96, 0.5);
+            transform: translateY(-3px);
+        }
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: var(--white);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+        .btn-outline-light {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+        .btn-outline-light:hover {
+            background: var(--white);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* ========== Header & Navigation ========== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(40, 40, 112, 0.986);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+        }
+        .header.scrolled {
+            background: rgba(104, 104, 189, 0.98);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 76px;
+        }
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .logo span {
+            color: var(--accent);
+        }
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            color: var(--white);
+            font-weight: bold;
+        }
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            position: relative;
+            padding: 4px 0;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: var(--transition);
+            border-radius: 2px;
+        }
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--white);
+        }
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+        .nav-cta {
+            background: var(--accent);
+            color: var(--white) !important;
+            padding: 10px 22px !important;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+        .nav-cta::after {
+            display: none !important;
+        }
+        .nav-cta:hover {
+            background: var(--accent-hover) !important;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(233, 69, 96, 0.4);
+        }
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+            padding: 5px;
+            background: none;
+            border: none;
+            z-index: 1001;
+        }
+        .hamburger span {
+            width: 28px;
+            height: 3px;
+            background: var(--white);
+            border-radius: 3px;
+            transition: var(--transition);
+            transform-origin: center;
+        }
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        /* ========== Hero ========== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, #0f0f1a 100%);
+            position: relative;
+            overflow: hidden;
+            padding: 120px 0 80px;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(233, 69, 96, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse 6s ease-in-out infinite;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(245, 166, 35, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse 8s ease-in-out infinite reverse;
+        }
+        @keyframes pulse {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+        }
+        .hero-badge .dot {
+            width: 8px;
+            height: 8px;
+            background: #4ade80;
+            border-radius: 50%;
+            animation: blink 1.5s infinite;
+        }
+        @keyframes blink {
+            0%,
+            100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.3;
+            }
+        }
+        .hero h1 {
+            font-family: var(--font-heading);
+            font-size: 3.8rem;
+            font-weight: 800;
+            color: var(--white);
+            line-height: 1.15;
+            margin-bottom: 24px;
+            letter-spacing: -0.5px;
+        }
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, var(--accent), var(--gold));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.842);
+            margin-bottom: 36px;
+            max-width: 550px;
+            line-height: 1.8;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 56px;
+        }
+        .hero-stat {
+            text-align: left;
+        }
+        .hero-stat .number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--white);
+            font-family: var(--font-heading);
+        }
+        .hero-stat .label {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.6);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .hero-visual {
+            position: absolute;
+            right: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+        .hero-visual .floating-card {
+            width: 280px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: var(--radius);
+            padding: 24px;
+            backdrop-filter: blur(20px);
+            margin-bottom: 20px;
+            animation: float 6s ease-in-out infinite;
+            text-align: left;
+        }
+        .floating-card:nth-child(2) {
+            animation-delay: 2s;
+            margin-left: 40px;
+        }
+        .floating-card:nth-child(3) {
+            animation-delay: 4s;
+            margin-left: 20px;
+        }
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+        .floating-card .icon {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+        .floating-card h4 {
+            color: var(--white);
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+        }
+        .floating-card p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.85rem;
+            margin: 0;
+        }
+
+        /* ========== Services / Produits ========== */
+        .services {
+            background: var(--light);
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .service-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 36px 28px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--gold));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: var(--transition);
+        }
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            background: rgba(233, 69, 96, 0.1);
+            transition: var(--transition);
+        }
+        .service-card:hover .service-icon {
+            background: var(--accent);
+            transform: scale(1.1) rotate(5deg);
+        }
+        .service-card h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+        .service-card p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+        }
+        .service-tag {
+            display: inline-block;
+            padding: 4px 14px;
+            background: rgba(245, 166, 35, 0.15);
+            color: #b8860b;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* ========== Licences spécifiques ========== */
+        .licenses {
+            background: var(--white);
+        }
+        .licenses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+        .license-item {
+            background: var(--light);
+            border-radius: var(--radius-sm);
+            padding: 24px 20px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: var(--transition);
+        }
+        .license-item:hover {
+            border-color: var(--accent);
+            background: var(--white);
+            box-shadow: var(--shadow);
+            transform: translateY(-4px);
+        }
+        .license-item .emoji {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+        }
+        .license-item h4 {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+        .license-item .price {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--accent);
+        }
+        .license-item .original-price {
+            text-decoration: line-through;
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-right: 6px;
+        }
+
+        /* ========== À propos ========== */
+        .about {
+            background: var(--primary);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+        .about::before {
+            content: '';
+            position: absolute;
+            top: 20%;
+            right: 10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(233, 69, 96, 0.15), transparent 70%);
+            border-radius: 50%;
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+        .about-content .section-title {
+            color: var(--white);
+        }
+        .about-content p {
+            color: rgba(255, 255, 255, 0.75);
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+        }
+        .about-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 24px;
+        }
+        .about-feature {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 10px 18px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .about-image {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius);
+            padding: 40px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+        .about-image .big-emoji {
+            font-size: 6rem;
+            line-height: 1;
+        }
+        .about-image h3 {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            margin-top: 16px;
+            color: var(--gold);
+        }
+
+        /* ========== Témoignages ========== */
+        .testimonials {
+            background: var(--light);
+        }
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 28px;
+        }
+        .testimonial-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 32px 28px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-left: 4px solid var(--accent);
+        }
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        .testimonial-text {
+            font-style: italic;
+            color: var(--dark-gray);
+            margin-bottom: 20px;
+            font-size: 0.98rem;
+            line-height: 1.8;
+        }
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .testimonial-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        .testimonial-author .name {
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .testimonial-author .role {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+        .stars {
+            color: var(--gold);
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            letter-spacing: 2px;
+        }
+
+        /* ========== Contact ========== */
+        .contact {
+            background: var(--white);
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+        .contact-info h3 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+        .contact-info p {
+            color: var(--gray);
+            margin-bottom: 24px;
+        }
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 18px;
+            color: var(--dark-gray);
+        }
+        .contact-detail .icon-circle {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(233, 69, 96, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        .contact-detail strong {
+            display: block;
+            color: var(--primary);
+        }
+        .contact-form {
+            background: var(--light);
+            border-radius: var(--radius);
+            padding: 36px 32px;
+            box-shadow: var(--shadow);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            font-weight: 600;
+            color: var(--primary);
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+        }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e9ecef;
+            border-radius: var(--radius-sm);
+            font-size: 1rem;
+            font-family: inherit;
+            transition: var(--transition);
+            background: var(--white);
+            color: var(--dark-gray);
+            outline: none;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(233, 69, 96, 0.1);
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        /* ========== Footer ========== */
+        .footer {
+            background: var(--primary);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 50px 0 20px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        .footer-brand h3 {
+            font-family: var(--font-heading);
+            font-size: 1.6rem;
+            color: var(--white);
+            margin-bottom: 12px;
+        }
+        .footer-brand p {
+            font-size: 0.9rem;
+            max-width: 300px;
+        }
+        .footer h4 {
+            color: var(--white);
+            font-size: 1.1rem;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+        .footer ul li {
+            margin-bottom: 10px;
+        }
+        .footer ul a {
+            color: rgba(255, 255, 255, 0.7);
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+        .footer ul a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+        }
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+        .footer-bottom a {
+            color: var(--accent);
+        }
+
+        /* ========== Toast Notification ========== */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--primary);
+            color: var(--white);
+            padding: 16px 24px;
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-lg);
+            z-index: 2000;
+            transform: translateY(150%);
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+            max-width: 380px;
+            border-left: 4px solid #4ade80;
+        }
+        .toast.show {
+            transform: translateY(0);
+        }
+        .toast .toast-icon {
+            font-size: 1.5rem;
+        }
+
+        /* ========== Responsive ========== */
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            .hero-visual {
+                display: none;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                background: var(--primary);
+                flex-direction: column;
+                padding: 100px 30px 40px;
+                gap: 24px;
+                transition: var(--transition);
+                box-shadow: -10px 0 40px rgba(0, 0, 0, 0.3);
+                z-index: 999;
+            }
+            .nav-links.open {
+                right: 0;
+            }
+            .nav-links a {
+                font-size: 1.1rem;
+                color: rgba(255, 255, 255, 0.85);
+            }
+            .hamburger {
+                display: flex;
+            }
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .hero-stats {
+                gap: 24px;
+                flex-wrap: wrap;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            section {
+                padding: 60px 0;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .toast {
+                left: 20px;
+                right: 20px;
+                bottom: 20px;
+            }
+        }
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .hero-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+            .hero-buttons .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            .nav {
+                height: 64px;
+            }
+            .logo {
+                font-size: 1.2rem;
+            }
+            .section-title {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="header" id="header">
+        <nav class="container nav">
+            <a href="#" class="logo" aria-label="ASSIMOU TOE DIGITAL SERVICE">
+                <span class="logo-icon">AT</span>
+                ASSIMOU<span>TOE</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#accueil" class="active">Accueil</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#licences">Licences</a></li>
+                <li><a href="#apropos">À propos</a></li>
+                <li><a href="#temoignages">Témoignages</a></li>
+                <li><a href="#contact" class="nav-cta">Contact</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Menu de navigation" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- ==================== HERO / ACCUEIL ==================== -->
+    <section class="hero" id="accueil">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="dot"></span>
+                    Disponible 24h/24 - 7j/7
+                </div>
+                <h1>
+                    Solutions <span class="highlight">Digitales</span><br>
+                    Pour Votre <span class="highlight">Réussite</span>
+                </h1>
+                <p>
+                    ASSIMOU TOE DIGITAL SERVICE vous accompagne avec des licences numériques authentiques
+                    et des packs de formation en ligne de qualité professionnelle. Boostez votre carrière
+                    et vos projets dès aujourd'hui.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#services" class="btn btn-primary">Découvrir nos services →</a>
+                    <a href="#contact" class="btn btn-outline-light">Nous contacter</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <div class="number" data-count="500">0</div>
+                        <div class="label">Clients satisfaits</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="number" data-count="50">0</div>
+                        <div class="label">Formations disponibles</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="number" data-count="100">0</div>
+                        <div class="label">Licences vendues</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="floating-card">
+                <div class="icon">🔑</div>
+                <h4>Licences 100% Légitimes</h4>
+                <p>Windows, Office, Antivirus & plus</p>
+            </div>
+            <div class="floating-card">
+                <div class="icon">🎓</div>
+                <h4>Formations Certifiantes</h4>
+                <p>Développement, Design, Marketing...</p>
+            </div>
+            <div class="floating-card">
+                <div class="icon">⚡</div>
+                <h4>Livraison Instantanée</h4>
+                <p>Recevez vos produits par email</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SERVICES ==================== -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-badge">Nos Services</span>
+                <h2 class="section-title">Ce que nous proposons</h2>
+                <p class="section-subtitle">Des solutions complètes et fiables pour vos besoins numériques et votre développement professionnel.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">💻</div>
+                    <h3>Licences Numériques</h3>
+                    <p>Windows, Microsoft Office, antivirus, logiciels professionnels et bien plus. Toutes nos licences sont authentiques, activables en ligne et garanties à vie.</p>
+                    <span class="service-tag">Garantie à vie</span>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📚</div>
+                    <h3>Packs de Formation</h3>
+                    <p>Des formations en ligne complètes dans les domaines du développement web, du design graphique, du marketing digital, de la bureautique et plus encore.</p>
+                    <span class="service-tag">+50 formations</span>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🚀</div>
+                    <h3>Accompagnement Pro</h3>
+                    <p>Un support personnalisé pour vous guider dans l'installation, l'activation et l'utilisation de vos produits. Notre équipe est réactive et à votre écoute.</p>
+                    <span class="service-tag">Support 7j/7</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== LICENCES ==================== -->
+    <section class="licenses" id="licences">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-badge">Nos Licences</span>
+                <h2 class="section-title">Licences Populaires</h2>
+                <p class="section-subtitle">Des licences authentiques aux meilleurs prix du marché, livrées instantanément par email.</p>
+            </div>
+            <div class="licenses-grid">
+                <div class="license-item">
+                    <div class="emoji">🪟</div>
+                    <h4>Windows 11 Pro</h4>
+                    <p>Licence perpétuelle</p>
+                    <p class="price"><span class="original-price">29 000 F</span> 19 000 F</p>
+                </div>
+                <div class="license-item">
+                    <div class="emoji">📊</div>
+                    <h4>Microsoft Office 2021</h4>
+                    <p>Suite complète</p>
+                    <p class="price"><span class="original-price">35 000 F</span> 24 000 F</p>
+                </div>
+                <div class="license-item">
+                    <div class="emoji">🛡️</div>
+                    <h4>Antivirus Premium</h4>
+                    <p>Protection 1 an - 3 appareils</p>
+                    <p class="price"><span class="original-price">15 000 F</span> 9 000 F</p>
+                </div>
+                <div class="license-item">
+                    <div class="emoji">🎨</div>
+                    <h4>Adobe Creative Cloud</h4>
+                    <p>Abonnement annuel</p>
+                    <p class="price"><span class="original-price">120 000 F</span> 85 000 F</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== À PROPOS ==================== -->
+    <section class="about" id="apropos">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-content">
+                    <span class="section-badge" style="background:rgba(255,255,255,0.1);color:var(--gold);">À propos de nous</span>
+                    <h2 class="section-title">Votre Partenaire Digital de Confiance</h2>
+                    <p>
+                        <strong>ASSIMOU TOE DIGITAL SERVICE</strong> est une entreprise spécialisée dans la fourniture
+                        de solutions numériques de qualité. Depuis notre création, nous nous engageons à offrir
+                        des licences 100% authentiques et des formations en ligne à jour, adaptées aux réalités
+                        du marché.
+                    </p>
+                    <p>
+                        Notre mission est de rendre la technologie accessible à tous en proposant des produits
+                        fiables à des prix compétitifs, accompagnés d'un service client exceptionnel.
+                    </p>
+                    <div class="about-features">
+                        <span class="about-feature">✓ Licences garanties</span>
+                        <span class="about-feature">✓ Livraison rapide</span>
+                        <span class="about-feature">✓ Support dédié</span>
+                        <span class="about-feature">✓ Prix compétitifs</span>
+                        <span class="about-feature">✓ Paiement sécurisé</span>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div class="big-emoji">🌍</div>
+                    <h3>ASSIMOU TOE</h3>
+                    <p style="color:rgba(255,255,255,0.6);">Digital Service</p>
+                    <p style="color:rgba(255,255,255,0.7);margin-top:16px;font-size:0.9rem;">
+                        "Votre succès numérique commence ici."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== TÉMOIGNAGES ==================== -->
+    <section class="testimonials" id="temoignages">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-badge">Témoignages</span>
+                <h2 class="section-title">Ce que disent nos clients</h2>
+                <p class="section-subtitle">La satisfaction de nos clients est notre plus grande fierté.</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">
+                        "J'ai acheté une licence Windows 11 Pro et une formation en développement web.
+                        Livraison en moins de 30 minutes, tout fonctionne parfaitement. Je recommande vivement !"
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">AK</div>
+                        <div>
+                            <div class="name">Aïcha K.</div>
+                            <div class="role">Entrepreneure, Abidjan</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">
+                        "Excellent service client. J'avais un souci d'activation, ils m'ont accompagné pas à pas
+                        jusqu'à résolution. Des pros du digital, sans aucun doute."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">MD</div>
+                        <div>
+                            <div class="name">Moussa D.</div>
+                            <div class="role">Développeur, Ouagadougou</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">
+                        "Les packs de formation sont très complets et bien structurés. J'ai pu monter en compétences
+                        en marketing digital en quelques semaines. Merci ASSIMOU TOE !"
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">SF</div>
+                        <div>
+                            <div class="name">Sonia F.</div>
+                            <div class="role">Freelance, Lomé</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CONTACT ==================== -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-badge">Contact</span>
+                <h2 class="section-title">Entrons en contact</h2>
+                <p class="section-subtitle">Une question ? Besoin d'un devis personnalisé ? Écrivez-nous, nous répondons rapidement.</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Informations de contact</h3>
+                    <p>N'hésitez pas à nous joindre par téléphone, WhatsApp ou email. Nous sommes disponibles pour vous aider.</p>
+                    <div class="contact-detail">
+                        <div class="icon-circle">📞</div>
+                        <div>
+                            <strong>Téléphone / WhatsApp</strong>
+                            +226 74 49 60 53
+                        </div>
+                    </div>
+                    <div class="contact-detail">
+                        <div class="icon-circle">📧</div>
+                        <div>
+                            <strong>Email</strong>
+                            assimountic@gmail.com
+                        </div>
+                    </div>
+                    <div class="contact-detail">
+                        <div class="icon-circle">📍</div>
+                        <div>
+                            <strong>Adresse</strong>
+                            Banfora, Burkina Faso
+                        </div>
+                    </div>
+                    <div class="contact-detail">
+                        <div class="icon-circle">🕐</div>
+                        <div>
+                            <strong>Horaires</strong>
+                            Lundi - Samedi : 8h - 20h
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form" id="contactForm" novalidate>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nom">Nom complet *</label>
+                            <input type="text" id="nom" name="nom" placeholder="Votre nom" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" placeholder="votre@email.com" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="sujet">Sujet *</label>
+                        <select id="sujet" name="sujet" required>
+                            <option value="">Choisir un sujet...</option>
+                            <option value="licence">Achat de licence</option>
+                            <option value="formation">Pack de formation</option>
+                            <option value="support">Support technique</option>
+                            <option value="autre">Autre demande</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" placeholder="Votre message..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
+                        Envoyer le message ✉️
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>ASSIMOU<span style="color:var(--accent);">TOE</span> DIGITAL</h3>
+                    <p>Votre partenaire de confiance pour toutes vos solutions numériques : licences authentiques,
+                        formations en ligne et accompagnement personnalisé.</p>
+                </div>
+                <div>
+                    <h4>Liens rapides</h4>
+                    <ul>
+                        <li><a href="#accueil">Accueil</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#licences">Licences</a></li>
+                        <li><a href="#apropos">À propos</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Nos produits</h4>
+                    <ul>
+                        <li><a href="#licences">Windows 11 Pro</a></li>
+                        <li><a href="#licences">Microsoft Office</a></li>
+                        <li><a href="#licences">Antivirus Premium</a></li>
+                        <li><a href="#services">Packs de formation</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 <a href="#">ASSIMOU TOE DIGITAL SERVICE</a>. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== TOAST ==================== -->
+    <div class="toast" id="toast">
+        <span class="toast-icon">✅</span>
+        <span id="toastMessage">Message envoyé avec succès !</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT VANILLA ==================== -->
+    <script>
+        (function() {
+            'use strict';
+
+            // --- Sélection des éléments ---
+            const header = document.getElementById('header');
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('navLinks');
+            const navAnchors = document.querySelectorAll('.nav-links a');
+            const contactForm = document.getElementById('contactForm');
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            const statNumbers = document.querySelectorAll('.hero-stat .number');
+
+            // --- Gestion du scroll : header ombré ---
+            function handleScroll() {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            }
+            window.addEventListener('scroll', handleScroll, { passive: true });
+            handleScroll();
+
+            // --- Menu hamburger (mobile) ---
+            hamburger.addEventListener('click', function() {
+                const isOpen = navLinks.classList.toggle('open');
+                hamburger.classList.toggle('active');
+                hamburger.setAttribute('aria-expanded', isOpen);
+            });
+
+            // Fermer le menu au clic sur un lien
+            navAnchors.forEach(link => {
+                link.addEventListener('click', function() {
+                    navLinks.classList.remove('open');
+                    hamburger.classList.remove('active');
+                    hamburger.setAttribute('aria-expanded', 'false');
+                });
+            });
+
+            // --- Navigation active au scroll ---
+            const sections = document.querySelectorAll('section[id]');
+            function updateActiveLink() {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 120;
+                    if (window.scrollY >= sectionTop) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                navAnchors.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#' + current) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+            window.addEventListener('scroll', updateActiveLink, { passive: true });
+            updateActiveLink();
+
+            // --- Animation des compteurs ---
+            function animateCounters() {
+                statNumbers.forEach(counter => {
+                    const target = parseInt(counter.getAttribute('data-count'));
+                    const duration = 2000;
+                    const stepTime = 20;
+                    const totalSteps = duration / stepTime;
+                    let currentStep = 0;
+                    const increment = target / totalSteps;
+
+                    function updateCounter() {
+                        currentStep++;
+                        const currentValue = Math.min(Math.round(increment * currentStep), target);
+                        counter.textContent = currentValue + (target > 50 ? '+' : '');
+                        if (currentStep < totalSteps && currentValue < target) {
+                            requestAnimationFrame(updateCounter);
+                        } else {
+                            counter.textContent = target + (target > 50 ? '+' : '');
+                        }
+                    }
+                    updateCounter();
+                });
+            }
+
+            // Observer pour déclencher l'animation quand visible
+            const heroStatsObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateCounters();
+                        heroStatsObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            const heroStatsElement = document.querySelector('.hero-stats');
+            if (heroStatsElement) {
+                heroStatsObserver.observe(heroStatsElement);
+            }
+
+            // --- Toast notification ---
+            let toastTimeout;
+
+            function showToast(message, success = true) {
+                toastMessage.textContent = message;
+                toast.querySelector('.toast-icon').textContent = success ? '✅' : '❌';
+                toast.style.borderLeftColor = success ? '#4ade80' : '#ef4444';
+                toast.classList.add('show');
+                clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 4000);
+            }
+
+            // --- Gestion du formulaire de contact ---
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                const nom = document.getElementById('nom').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const sujet = document.getElementById('sujet').value;
+                const message = document.getElementById('message').value.trim();
+
+                // Validation simple
+                if (!nom || !email || !sujet || !message) {
+                    showToast('Veuillez remplir tous les champs obligatoires.', false);
+                    return;
+                }
+
+                // Validation email basique
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    showToast('Veuillez entrer une adresse email valide.', false);
+                    return;
+                }
+
+                // Simuler l'envoi (à remplacer par un vrai backend)
+                const submitBtn = contactForm.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '⏳ Envoi en cours...';
+                submitBtn.disabled = true;
+
+                setTimeout(() => {
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                    contactForm.reset();
+                    showToast('Message envoyé avec succès ! Nous vous répondrons rapidement. 🎉');
+                }, 1500);
+            });
+
+            // --- Smooth scroll pour les ancres (fallback amélioré) ---
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        e.preventDefault();
+                        const headerOffset = 80;
+                        const elementPosition = targetElement.getBoundingClientRect().top + window.scrollY;
+                        const offsetPosition = elementPosition - headerOffset;
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // --- Effet de révélation au scroll ---
+            const revealElements = document.querySelectorAll(
+                '.service-card, .license-item, .testimonial-card, .about-image, .contact-form');
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            revealElements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                revealObserver.observe(el);
+            });
+
+            // --- Petit effet sur les cartes flottantes du hero (hover) ---
+            const floatingCards = document.querySelectorAll('.floating-card');
+            floatingCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.05)';
+                    this.style.transition = 'transform 0.3s ease';
+                });
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            });
+
+        })();
+    </script>
+</body>
+</html>
